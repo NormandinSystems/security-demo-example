@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+
+<html lang="en" class="scroll-smooth">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vanguard Security | Professional Protection Services</title>
+
+   
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+   
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- Tailwind Config -->
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        brand: {
+
+                            dark: '#0f172a',    // Slate 900
+
+                            primary: '#1e3a8a', // Blue 900
+
+                            accent: '#eab308',  // Yellow 500
+
+                            light: '#f8fafc',   // Slate 50
+
+                        }
+
+                    },
+
+                    fontFamily: {
+
+                        sans: ['Inter', 'sans-serif'],
+
+                        heading: ['Oswald', 'sans-serif'],
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    <style>
+
+        /* Custom Styles & Animation Overrides */
+
+        .hero-bg {
+
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.7)), url('bg.jpg');
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+        }
+
+
+        .glass-card {
+
+            background: rgba(255, 255, 255, 0.95);
+
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+        }
+
+
+        /* Form focus ring animation */
+
+        .input-field:focus {
+
+            outline: none;
+
+            border-color: #eab308;
+
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
+
+        }
+
+
+        /* Success Message Animation */
+
+        @keyframes slideIn {
+
+            from { transform: translateY(20px); opacity: 0; }
+
+            to { transform: translateY(0); opacity: 1; }
+
+        }
+
+        .animate-slide-in {
+
+            animation: slideIn 0.5s ease-out forwards;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="font-sans text-slate-800 antialiased bg-slate-50">
+
+
+    <!-- Notification Toast (Hidden by default) -->
+
+    <div id="toast" class="fixed top-24 right-5 z-50 hidden bg-green-600 text-white px-6 py-4 rounded-lg shadow-2xl flex items-center gap-3 transform transition-all duration-300">
+
+        <i class="fas fa-check-circle text-xl"></i>
+
+        <div>
+
+            <h4 class="font-bold">Request Received</h4>
+
+            <p class="text-sm">We will contact you within 1 hour.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-transparent py-4">
+
+        <div class="container mx-auto px-6 flex justify-between items-center">
+
+            <!-- Logo -->
+
+            <a href="#" class="text-2xl font-heading font-bold text-white flex items-center gap-2 tracking-wide uppercase">
+
+                <i class="fas fa-shield-halved text-brand-accent"></i>
+
+                Vanguard
+
+            </a>
+
+
+            <!-- Desktop Menu -->
+
+            <div class="hidden md:flex items-center space-x-8">
+
+                <a href="#services" class="text-slate-200 hover:text-brand-accent transition font-medium">Services</a>
+
+                <a href="#about" class="text-slate-200 hover:text-brand-accent transition font-medium">Why Us</a>
+
+                <a href="#testimonials" class="text-slate-200 hover:text-brand-accent transition font-medium">Testimonials</a>
+
+                <a href="#contact" class="bg-brand-accent hover:bg-yellow-400 text-brand-dark px-6 py-2 rounded-full font-bold transition transform hover:scale-105 shadow-lg">
+
+                    Get Quote
+
+                </a>
+
+            </div>
+
+
+            <!-- Mobile Menu Button -->
+
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- Mobile Dropdown -->
+
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark absolute w-full left-0 top-full border-t border-slate-700 shadow-xl">
+
+            <div class="flex flex-col p-6 space-y-4">
+
+                <a href="#services" class="text-slate-200 hover:text-brand-accent text-lg">Services</a>
+
+                <a href="#about" class="text-slate-200 hover:text-brand-accent text-lg">Why Us</a>
+
+                <a href="#testimonials" class="text-slate-200 hover:text-brand-accent text-lg">Testimonials</a>
+
+                <a href="#contact" class="bg-brand-accent text-brand-dark text-center py-3 rounded font-bold">Get a Quote</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section id="home" class="hero-bg h-screen min-h-[600px] flex items-center relative">
+
+        <div class="container mx-auto px-6 relative z-10 pt-20">
+
+            <div class="max-w-3xl">
+
+                <div class="inline-block bg-brand-accent/20 border border-brand-accent/40 rounded-full px-4 py-1 mb-6">
+
+                    <span class="text-brand-accent font-bold text-sm tracking-wider uppercase"><i class="fas fa-circle text-[10px] mr-2 animate-pulse"></i> 24/7 Active Monitoring</span>
+
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-heading font-bold text-white leading-tight mb-6">
+
+                    Uncompromising <br>
+
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-200">Security Solutions</span>
+
+                </h1>
+
+                <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-xl leading-relaxed">
+
+                    Protecting homes and businesses with state-of-the-art technology and elite personnel. Peace of mind isn't a luxury; it's a necessity.
+
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+
+                    <a href="#contact" class="bg-brand-accent hover:bg-yellow-400 text-brand-dark px-8 py-4 rounded font-bold text-lg text-center transition shadow-[0_0_20px_rgba(234,179,8,0.4)]">
+
+                        Request Assessment
+
+                    </a>
+
+                    <a href="#services" class="border border-white text-white hover:bg-white hover:text-brand-dark px-8 py-4 rounded font-bold text-lg text-center transition">
+
+                        Explore Services
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+       
+
+        <!-- Scroll Indicator -->
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+
+            <a href="#services" class="text-slate-400 hover:text-white transition">
+
+                <i class="fas fa-chevron-down text-2xl"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Trust Stats Bar -->
+
+    <section class="bg-brand-primary py-10 relative z-20 -mt-2">
+
+        <div class="container mx-auto px-6">
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+
+                <div>
+
+                    <div class="text-3xl md:text-4xl font-heading font-bold mb-1 text-brand-accent">15+</div>
+
+                    <p class="text-sm text-blue-200">Years Experience</p>
+
+                </div>
+
+                <div>
+
+                    <div class="text-3xl md:text-4xl font-heading font-bold mb-1 text-brand-accent">5k+</div>
+
+                    <p class="text-sm text-blue-200">Protected Sites</p>
+
+                </div>
+
+                <div>
+
+                    <div class="text-3xl md:text-4xl font-heading font-bold mb-1 text-brand-accent">100%</div>
+
+                    <p class="text-sm text-blue-200">Coverage Rate</p>
+
+                </div>
+
+                <div>
+
+                    <div class="text-3xl md:text-4xl font-heading font-bold mb-1 text-brand-accent">24/7</div>
+
+                    <p class="text-sm text-blue-200">Support Team</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services Section -->
+
+    <section id="services" class="py-20 bg-slate-50">
+
+        <div class="container mx-auto px-6">
+
+            <div class="text-center mb-16">
+
+                <h2 class="text-brand-primary font-heading font-bold text-4xl mb-4">Our Expertise</h2>
+
+                <div class="w-20 h-1 bg-brand-accent mx-auto rounded"></div>
+
+                <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Comprehensive security protocols tailored to your specific needs, from residential monitoring to large-scale corporate defense.</p>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Service 1 -->
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 group border border-slate-100">
+
+                    <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-primary transition">
+
+                        <i class="fas fa-video text-3xl text-brand-primary group-hover:text-white transition"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">CCTV Monitoring</h3>
+
+                    <p class="text-slate-600 mb-4">Advanced AI-driven video surveillance that detects anomalies in real-time and alerts authorities instantly.</p>
+
+                    <a href="#contact" class="text-brand-primary font-bold text-sm hover:text-brand-accent flex items-center gap-1">Learn More <i class="fas fa-arrow-right text-xs"></i></a>
+
+                </div>
+
+
+                <!-- Service 2 -->
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 group border border-slate-100">
+
+                    <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-primary transition">
+
+                        <i class="fas fa-user-shield text-3xl text-brand-primary group-hover:text-white transition"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Manned Guarding</h3>
+
+                    <p class="text-slate-600 mb-4">Highly trained, licensed security personnel for physical presence, access control, and patrol duties.</p>
+
+                    <a href="#contact" class="text-brand-primary font-bold text-sm hover:text-brand-accent flex items-center gap-1">Learn More <i class="fas fa-arrow-right text-xs"></i></a>
+
+                </div>
+
+
+                <!-- Service 3 -->
+
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 group border border-slate-100">
+
+                    <div class="w-16 h-16 bg-blue-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-primary transition">
+
+                        <i class="fas fa-laptop-code text-3xl text-brand-primary group-hover:text-white transition"></i>
+
+                    </div>
+
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Cyber Security</h3>
+
+                    <p class="text-slate-600 mb-4">Network defense, penetration testing, and data protection to secure your digital infrastructure.</p>
+
+                    <a href="#contact" class="text-brand-primary font-bold text-sm hover:text-brand-accent flex items-center gap-1">Learn More <i class="fas fa-arrow-right text-xs"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Feature Split Section -->
+
+    <section id="about" class="py-20 bg-white overflow-hidden">
+
+        <div class="container mx-auto px-6">
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+
+                <div class="w-full md:w-1/2 relative">
+
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-accent/20 rounded-full z-0"></div>
+
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-brand-primary/10 rounded-full z-0"></div>
+
+                    <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?q=80&w=1000&auto=format&fit=crop" alt="Security Center" class="rounded-lg shadow-2xl relative z-10 w-full object-cover h-[400px]">
+
+                   
+
+                    <div class="absolute bottom-8 left-8 z-20 bg-white p-4 rounded shadow-lg max-w-xs hidden md:block">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="bg-green-100 p-2 rounded-full">
+
+                                <i class="fas fa-check text-green-600"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="text-xs text-slate-500 font-bold uppercase">System Status</p>
+
+                                <p class="text-sm font-bold text-slate-800">Operational 99.9%</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+               
+
+                <div class="w-full md:w-1/2">
+
+                    <h2 class="text-brand-dark font-heading font-bold text-4xl mb-6">Why Industry Leaders Trust Vanguard</h2>
+
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+
+                        In an unpredictable world, reactive measures aren't enough. We utilize predictive analytics and proactive defense strategies to stop threats before they happen.
+
+                    </p>
+
+                   
+
+                    <ul class="space-y-4 mb-8">
+
+                        <li class="flex items-start gap-3">
+
+                            <i class="fas fa-shield-alt text-brand-accent mt-1"></i>
+
+                            <span class="text-slate-700"><strong>Rapid Response Teams:</strong> On-site arrival guaranteed within contracted times.</span>
+
+                        </li>
+
+                        <li class="flex items-start gap-3">
+
+                            <i class="fas fa-certificate text-brand-accent mt-1"></i>
+
+                            <span class="text-slate-700"><strong>Licensed Professionals:</strong> Every guard is vetted, trained, and certified.</span>
+
+                        </li>
+
+                        <li class="flex items-start gap-3">
+
+                            <i class="fas fa-mobile-alt text-brand-accent mt-1"></i>
+
+                            <span class="text-slate-700"><strong>Real-time App Access:</strong> Monitor your property status from your phone.</span>
+
+                        </li>
+
+                    </ul>
+
+
+                    <a href="#contact" class="inline-block border-2 border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white px-6 py-3 rounded font-bold transition">
+
+                        View Certifications
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Testimonials -->
+
+    <section id="testimonials" class="py-20 bg-slate-50">
+
+        <div class="container mx-auto px-6">
+
+            <h2 class="text-center text-3xl font-heading font-bold text-brand-dark mb-12">Client Success Stories</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Review 1 -->
+
+                <div class="bg-white p-8 rounded-lg shadow border-t-4 border-brand-accent">
+
+                    <div class="flex text-brand-accent mb-4">
+
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+
+                    </div>
+
+                    <p class="text-slate-600 italic mb-6">"Vanguard transformed our warehouse security. The theft incidents dropped to zero within the first month. Their team is incredibly professional."</p>
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">JD</div>
+
+                        <div>
+
+                            <h4 class="font-bold text-slate-800">John Doe</h4>
+
+                            <p class="text-xs text-slate-500">Logistics Manager</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Review 2 -->
+
+                <div class="bg-white p-8 rounded-lg shadow border-t-4 border-brand-accent">
+
+                    <div class="flex text-brand-accent mb-4">
+
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+
+                    </div>
+
+                    <p class="text-slate-600 italic mb-6">"Peace of mind is priceless. Knowing Vanguard is monitoring our home while we travel allows us to actually enjoy our vacations."</p>
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">SM</div>
+
+                        <div>
+
+                            <h4 class="font-bold text-slate-800">Sarah Miller</h4>
+
+                            <p class="text-xs text-slate-500">Homeowner</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Review 3 -->
+
+                <div class="bg-white p-8 rounded-lg shadow border-t-4 border-brand-accent hidden lg:block">
+
+                    <div class="flex text-brand-accent mb-4">
+
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+
+                    </div>
+
+                    <p class="text-slate-600 italic mb-6">"The tech integration was seamless. They upgraded our old system without ripping out the walls. Highly recommended."</p>
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">MR</div>
+
+                        <div>
+
+                            <h4 class="font-bold text-slate-800">Mike Ross</h4>
+
+                            <p class="text-xs text-slate-500">IT Director</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact / CTA Section -->
+
+    <section id="contact" class="py-20 bg-brand-dark text-white relative">
+
+        <div class="absolute inset-0 bg-black/20"></div> <!-- Overlay -->
+
+        <div class="container mx-auto px-6 relative z-10">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+
+                <!-- Text Side -->
+
+                <div>
+
+                    <span class="text-brand-accent font-bold tracking-wider uppercase mb-2 block">Get Protected Today</span>
+
+                    <h2 class="text-4xl md:text-5xl font-heading font-bold mb-6">Secure Your Assets Now</h2>
+
+                    <p class="text-slate-300 mb-8 text-lg">Don't wait for an incident to happen. Fill out the form to get a free risk assessment and a custom quote tailored to your property.</p>
+
+                   
+
+                    <div class="space-y-6">
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-12 h-12 bg-brand-primary/50 rounded-lg flex items-center justify-center border border-white/10">
+
+                                <i class="fas fa-phone-alt text-brand-accent"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="text-xs text-slate-400">Emergency Line</p>
+
+                                <p class="text-xl font-bold">1-800-SECURE-ME</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-12 h-12 bg-brand-primary/50 rounded-lg flex items-center justify-center border border-white/10">
+
+                                <i class="fas fa-envelope text-brand-accent"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="text-xs text-slate-400">Email Us</p>
+
+                                <p class="text-xl font-bold">protection@vanguard.com</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Form Side -->
+
+                <div class="bg-white rounded-2xl p-8 text-slate-800 shadow-2xl">
+
+                    <form id="quoteForm" class="space-y-4">
+
+                        <h3 class="text-2xl font-bold mb-4 text-brand-dark">Request a Quote</h3>
+
+                       
+
+                        <div class="grid grid-cols-2 gap-4">
+
+                            <div>
+
+                                <label class="block text-sm font-bold text-slate-600 mb-1">First Name</label>
+
+                                <input type="text" required class="input-field w-full bg-slate-100 border border-slate-300 rounded p-3 text-sm" placeholder="John">
+
+                            </div>
+
+                            <div>
+
+                                <label class="block text-sm font-bold text-slate-600 mb-1">Last Name</label>
+
+                                <input type="text" required class="input-field w-full bg-slate-100 border border-slate-300 rounded p-3 text-sm" placeholder="Doe">
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-sm font-bold text-slate-600 mb-1">Email Address</label>
+
+                            <input type="email" required class="input-field w-full bg-slate-100 border border-slate-300 rounded p-3 text-sm" placeholder="john@example.com">
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-sm font-bold text-slate-600 mb-1">Service Type</label>
+
+                            <select class="input-field w-full bg-slate-100 border border-slate-300 rounded p-3 text-sm">
+
+                                <option>Home Security</option>
+
+                                <option>Business Monitoring</option>
+
+                                <option>Event Security</option>
+
+                                <option>Cyber Security</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-sm font-bold text-slate-600 mb-1">Message (Optional)</label>
+
+                            <textarea class="input-field w-full bg-slate-100 border border-slate-300 rounded p-3 text-sm h-24" placeholder="Tell us about your security needs..."></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="w-full bg-brand-accent hover:bg-yellow-400 text-brand-dark font-bold py-4 rounded transition shadow-lg transform active:scale-95">
+
+                            Get Free Assessment
+
+                        </button>
+
+                       
+
+                        <p class="text-xs text-center text-slate-400 mt-2"><i class="fas fa-lock text-xs mr-1"></i> Your information is encrypted and secure.</p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+
+        <div class="container mx-auto px-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+                <div class="col-span-1 md:col-span-2">
+
+                    <a href="#" class="text-2xl font-heading font-bold text-white flex items-center gap-2 mb-4">
+
+                        <i class="fas fa-shield-halved text-brand-accent"></i>
+
+                        Vanguard
+
+                    </a>
+
+                    <p class="max-w-xs text-sm">Providing top-tier security solutions for residential and commercial clients since 2008. Dedicated to safety, integrity, and excellence.</p>
+
+                </div>
+
+               
+
+                <div>
+
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Services</h4>
+
+                    <ul class="space-y-2 text-sm">
+
+                        <li><a href="#" class="hover:text-brand-accent transition">CCTV Systems</a></li>
+
+                        <li><a href="#" class="hover:text-brand-accent transition">Armed Guarding</a></li>
+
+                        <li><a href="#" class="hover:text-brand-accent transition">Alarm Monitoring</a></li>
+
+                        <li><a href="#" class="hover:text-brand-accent transition">Access Control</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Legal</h4>
+
+                    <ul class="space-y-2 text-sm">
+
+                        <li><a href="#" class="hover:text-brand-accent transition">Privacy Policy</a></li>
+
+                        <li><a href="#" class="hover:text-brand-accent transition">Terms of Service</a></li>
+
+                        <li><a href="#" class="hover:text-brand-accent transition">Licensing</a></li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+           
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+
+                <p>&copy; 2024 Vanguard Security Solutions. All rights reserved.</p>
+
+                <div class="flex space-x-4 mt-4 md:mt-0">
+
+                    <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+
+                    <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+
+                    <a href="#" class="text-slate-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Scripts -->
+
+    <script>
+
+        // Navbar scroll effect
+
+        const navbar = document.getElementById('navbar');
+
+       
+
+        window.addEventListener('scroll', () => {
+
+            if (window.scrollY > 50) {
+
+                navbar.classList.remove('bg-transparent', 'py-4');
+
+                navbar.classList.add('bg-brand-dark/95', 'py-2', 'shadow-md', 'backdrop-blur-sm');
+
+            } else {
+
+                navbar.classList.add('bg-transparent', 'py-4');
+
+                navbar.classList.remove('bg-brand-dark/95', 'py-2', 'shadow-md', 'backdrop-blur-sm');
+
+            }
+
+        });
+
+
+        // Mobile Menu Toggle
+
+        const btn = document.getElementById('mobile-menu-btn');
+
+        const menu = document.getElementById('mobile-menu');
+
+
+        btn.addEventListener('click', () => {
+
+            menu.classList.toggle('hidden');
+
+        });
+
+
+        // Close mobile menu when clicking a link
+
+        menu.querySelectorAll('a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                menu.classList.add('hidden');
+
+            });
+
+        });
+
+
+        // Form Handling (Mock)
+
+        const form = document.getElementById('quoteForm');
+
+        const toast = document.getElementById('toast');
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+
+        form.addEventListener('submit', (e) => {
+
+            e.preventDefault();
+
+           
+
+            // Loading State
+
+            const originalText = submitBtn.innerText;
+
+            submitBtn.innerText = 'Processing...';
+
+            submitBtn.disabled = true;
+
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+
+            // Simulate server request
+
+            setTimeout(() => {
+
+                // Reset Form
+
+                form.reset();
+
+               
+
+                // Reset Button
+
+                submitBtn.innerText = originalText;
+
+                submitBtn.disabled = false;
+
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+
+
+                // Show Toast
+
+                toast.classList.remove('hidden');
+
+                toast.classList.add('animate-slide-in');
+
+
+                // Hide Toast after 3 seconds
+
+                setTimeout(() => {
+
+                    toast.classList.add('hidden');
+
+                    toast.classList.remove('animate-slide-in');
+
+                }, 5000);
+
+
+            }, 1500);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
